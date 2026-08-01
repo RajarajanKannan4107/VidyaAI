@@ -30,6 +30,7 @@ export class PlannerTools {
   })
   async addExamSchedule(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Adding exam schedule', { userId: input.userId, subject: input.subject, examDate: input.examDate });
+    const supabase = getSupabaseClient();
 
     try {
       const { data, error } = await supabase
@@ -86,6 +87,7 @@ export class PlannerTools {
   })
   async generateRoadmap(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Generating roadmap', { userId: input.userId, subjects: input.subjects });
+    const supabase = getSupabaseClient();
 
     try {
       const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
@@ -189,6 +191,7 @@ Format as JSON array with objects containing: date, subject, topics (array), sug
     ctx.logger.info('Getting todo list', { userId: input.userId, date: input.date });
 
     try {
+      const supabase = getSupabaseClient();
       // Get roadmap items for the date
       const { data: roadmapData } = await supabase
         .from('roadmap_items')
@@ -204,13 +207,13 @@ Format as JSON array with objects containing: date, subject, topics (array), sug
         .eq('date', input.date);
 
       const tasks = [
-        ...(roadmapData || []).map(r => ({
+        ...(roadmapData || []).map((r: any) => ({
           id: r.id,
           description: `Study: ${r.topics?.join(', ')}`,
           isAiSuggested: true,
           completed: false
         })),
-        ...(tasksData || []).map(t => ({
+        ...(tasksData || []).map((t: any) => ({
           id: t.id,
           description: t.description,
           isAiSuggested: t.is_ai_suggested,
@@ -253,6 +256,7 @@ Format as JSON array with objects containing: date, subject, topics (array), sug
   })
   async addCustomTask(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Adding custom task', { userId: input.userId, date: input.date });
+    const supabase = getSupabaseClient();
 
     try {
       const { data, error } = await supabase
@@ -304,6 +308,7 @@ Format as JSON array with objects containing: date, subject, topics (array), sug
   })
   async completeTask(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Completing task', { taskId: input.taskId, wasAiSuggested: input.wasAiSuggested });
+    const supabase = getSupabaseClient();
 
     try {
       // Mark task as complete

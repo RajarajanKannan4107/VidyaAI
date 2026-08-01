@@ -136,6 +136,7 @@ export class ViCoinsTools {
   })
   async startPomodoroSession(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Starting Pomodoro session', { userId: input.userId, taskId: input.taskId });
+    const supabase = getSupabaseClient();
 
     try {
       const sessionId = `pom_${Date.now()}`;
@@ -191,6 +192,7 @@ export class ViCoinsTools {
   })
   async endPomodoroSession(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Ending Pomodoro session', { sessionId: input.sessionId, minutesCompleted: input.minutesCompleted });
+    const supabase = getSupabaseClient();
 
     try {
       // Calculate coins: 1 coin per minute, minimum 10 minutes to earn
@@ -260,6 +262,7 @@ export class ViCoinsTools {
   })
   async getUserCoins(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Getting user coins', { userId: input.userId });
+    const supabase = getSupabaseClient();
 
     try {
       const { data, error } = await supabase
@@ -304,6 +307,7 @@ export class ViCoinsTools {
   })
   async getLeaderboard(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Getting leaderboard', { limit: input.limit });
+    const supabase = getSupabaseClient();
 
     try {
       const { data, error } = await supabase

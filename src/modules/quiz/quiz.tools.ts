@@ -144,6 +144,7 @@ Format your response as a JSON array with objects containing: question, options 
   })
   async getQuizHistory(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Retrieving quiz history', { sessionId: input.sessionId });
+    const supabase = getSupabaseClient();
 
     try {
       const { data, error } = await supabase
@@ -191,6 +192,7 @@ Format your response as a JSON array with objects containing: question, options 
   })
   async completeQuiz(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Completing quiz', { sessionId: input.sessionId, userId: input.userId });
+    const supabase = getSupabaseClient();
 
     try {
       const scorePercentage = (input.correctCount / input.totalQuestions) * 100;
