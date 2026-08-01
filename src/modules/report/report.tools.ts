@@ -1,10 +1,7 @@
 import { ToolDecorator as Tool, ExecutionContext, z } from '@nitrostack/core';
-import { createClient } from '@supabase/supabase-js';
+import { SupabaseService } from '../../services/supabase.service.js';
 
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_ANON_KEY || ''
-);
+const getSupabaseClient = () => SupabaseService.getClientOrThrow();
 
 export class ReportTools {
   @Tool({
@@ -32,6 +29,7 @@ export class ReportTools {
   })
   async generateReport(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Generating report', { sessionId: input.sessionId, userId: input.userId });
+    const supabase = getSupabaseClient();
 
     try {
       // Fetch research data

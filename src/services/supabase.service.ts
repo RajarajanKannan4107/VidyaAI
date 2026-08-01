@@ -5,7 +5,7 @@ import WebSocket from 'ws';
 /**
  * Supabase Service
  * 
- * Lazy-loads the Supabase client with WebSocket polyfill for Node.js 22+ compatibility.
+ * Lazy-loads the Supabase client with WebSocket polyfill for Node.js compatibility.
  * Handles missing credentials gracefully.
  */
 @Injectable()
@@ -24,31 +24,28 @@ export class SupabaseService {
 
     this.initialized = true;
 
-    // Check if credentials are available
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
       return null;
     }
 
-    // Validate URL format
     if (!process.env.SUPABASE_URL.startsWith('http')) {
       return null;
     }
 
     try {
-      // Create client with WebSocket polyfill for Node.js
-      // In Node.js environment, provide ws module as WebSocket implementation
+      if (typeof globalThis !== 'undefined' && typeof globalThis.WebSocket === 'undefined') {
+        // Node 20+ does not expose a native WebSocket implementation.
+        (globalThis as any).WebSocket = WebSocket;
+      }
+
       const clientOptions: any = {
         realtime: {
           transport: 'websockets',
         },
+        global: {
+          WebSocket: globalThis.WebSocket,
+        },
       };
-
-      // Add WebSocket polyfill for Node.js (not browser)
-      if (typeof globalThis !== 'undefined' && !globalThis.WebSocket) {
-        clientOptions.global = {
-          WebSocket: WebSocket,
-        };
-      }
 
       this.instance = createClient(
         process.env.SUPABASE_URL,
@@ -58,10 +55,19 @@ export class SupabaseService {
 
       return this.instance;
     } catch (error) {
-      // Supabase initialization failed, return null
-      // Tools will use mock data as fallback
       return null;
     }
+  }
+
+  /**
+   * Get the Supabase client or throw an error if unavailable.
+   */
+  static getClientOrThrow(): SupabaseClient {
+    const client = this.getClient();
+    if (!client) {
+      throw new Error('Supabase client unavailable. Check SUPABASE_URL and SUPABASE_ANON_KEY.');
+    }
+    return client;
   }
 
   /**

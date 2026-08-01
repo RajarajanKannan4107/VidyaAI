@@ -1,12 +1,9 @@
 import { ToolDecorator as Tool, Widget, ExecutionContext, z } from '@nitrostack/core';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { createClient } from '@supabase/supabase-js';
+import { SupabaseService } from '../../services/supabase.service.js';
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_ANON_KEY || ''
-);
+const getSupabaseClient = () => SupabaseService.getClientOrThrow();
 
 export class QuizTools {
   @Tool({
@@ -40,6 +37,7 @@ export class QuizTools {
   @Widget('quiz-interface')
   async generateQuiz(input: any, ctx: ExecutionContext) {
     ctx.logger.info('Generating quiz', { topic: input.topic, difficulty: input.difficulty, count: input.count });
+    const supabase = getSupabaseClient();
 
     try {
       const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
