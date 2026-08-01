@@ -5,6 +5,26 @@
       "static/chunks/main-app.js",
       "static/chunks/app/layout.js"
     ],
+    "/paper-summary/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/paper-summary/page.js"
+    ],
+    "/calculator-result/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/calculator-result/page.js"
+    ],
+    "/research-papers/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/research-papers/page.js"
+    ],
+    "/quiz-interface/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/quiz-interface/page.js"
+    ],
     "/_not-found/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
