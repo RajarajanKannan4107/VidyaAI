@@ -1,0 +1,10 @@
+{
+  "name": "nitroprojects-root",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix vidya-ai-mcp run build",
+    "dev": "npm --prefix vidya-ai-mcp run dev",
+    "start": "npm --prefix vidya-ai-mcp run start",
+    "start:prod": "npm --prefix vidya-ai-mcp run start:prod"
+  }
+}
