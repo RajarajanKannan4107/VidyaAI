@@ -1,4 +1,5 @@
 FROM node:22-alpine
+ENV NODE_OPTIONS=--no-warnings
 WORKDIR /app
 
 COPY package.json ./
