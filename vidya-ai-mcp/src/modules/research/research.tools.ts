@@ -1,6 +1,6 @@
 import { ToolDecorator as Tool, Widget, ExecutionContext, z, Injectable } from '@nitrostack/core';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { createClient } from '@supabase/supabase-js';
+import { SupabaseService } from '../../services/supabase.service.js';
 
 // Initialize Gemini client (gracefully handle missing key)
 let genAI: any = null;
@@ -10,19 +10,6 @@ try {
   }
 } catch (e) {
   // Gemini initialization failed, will use mock data
-}
-
-// Initialize Supabase client (gracefully handle missing credentials)
-let supabase: any = null;
-if (process.env.SUPABASE_URL && process.env.SUPABASE_URL.startsWith('http')) {
-  try {
-    supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_ANON_KEY || ''
-    );
-  } catch (e) {
-    // Supabase initialization failed, will use mock data
-  }
 }
 
 // Mock paper data for demonstration
