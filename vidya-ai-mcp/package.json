@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Build the MCP backend for VidyaAI using NitroStack (@nitrostack/core). Standalone TypeScript project, deployed to NitroCloud, called by a…",
   "scripts": {
     "dev": "nitrostack-cli dev",

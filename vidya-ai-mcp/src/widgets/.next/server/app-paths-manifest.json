@@ -1,7 +1,3 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/paper-summary/page": "app/paper-summary/page.js",
-  "/calculator-result/page": "app/calculator-result/page.js",
-  "/research-papers/page": "app/research-papers/page.js",
-  "/quiz-interface/page": "app/quiz-interface/page.js"
+  "/_not-found/page": "app/_not-found/page.js"
 }

@@ -41,6 +41,22 @@
         }
       ],
       "tags": ["calculator", "math", "result"]
+    },
+    {
+      "uri": "/lecture-script",
+      "name": "Lecture Script",
+      "description": "Displays generated lecture script content for educational experiences",
+      "examples": [
+        {
+          "name": "Sample Lecture Script",
+          "description": "Shows how a generated lecture script appears in the widget",
+          "data": {
+            "topic": "Photosynthesis",
+            "script": "Plants use sunlight to convert carbon dioxide and water into glucose and oxygen."
+          }
+        }
+      ],
+      "tags": ["lecture", "education", "content"]
     }
   ],
   "generatedAt": "2025-01-01T00:00:00.000Z"
